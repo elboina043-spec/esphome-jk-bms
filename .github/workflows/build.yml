@@ -6,11 +6,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: esphome/build-action@v1
+      - uses: esphome/build-action@v8
         with:
-          yaml_file: esp32-ble-example.yaml
+          yaml-file: esp32-ble-example.yaml
       - uses: actions/upload-artifact@v4
         with:
           name: jkbms-firmware
-          path: .esphome/build/jk-bms/.pioenvs/jk-bms/firmware.bin
+          path: jk-bms/
           
