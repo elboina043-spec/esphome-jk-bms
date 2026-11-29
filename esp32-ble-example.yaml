@@ -1,21 +1,11 @@
-substitutions:
-  name: jk-bms
-  device_description: "Monitor JK-BMS BLE"
-  external_components_source: github://syssi/esphome-jk-bms@main
-  protocol_version: JK02_24S
-
 esphome:
-  name: ${name}
-  friendly_name: ${name}
+  name: jk-bms
+  friendly_name: JK-BMS
 
 esp32:
   board: esp32dev
   framework:
-    type: esp-idf
-
-external_components:
-  - source: ${external_components_source}
-    refresh: 0s
+    type: arduino
 
 wifi:
   ap:
@@ -29,6 +19,15 @@ web_server:
 logger:
   level: INFO
 
+api:
+
+ota:
+  - platform: esphome
+
+external_components:
+  - source: github://syssi/esphome-jk-bms@main
+    refresh: 0s
+
 esp32_ble_tracker:
   scan_parameters:
     active: false
@@ -39,7 +38,7 @@ ble_client:
 
 jk_bms_ble:
   - ble_client_id: client0
-    protocol_version: ${protocol_version}
+    protocol_version: JK02_32S
     throttle: 5s
     id: bms0
 
@@ -52,7 +51,7 @@ sensor:
       name: "Corriente"
     power:
       name: "Potencia"
-    capacity_remaining:
+    state_of_charge:
       name: "Bateria Porcentaje"
     temperature_sensor_1:
       name: "Temperatura 1"
@@ -74,10 +73,10 @@ sensor:
       name: "Celda 7"
     cell_voltage_8:
       name: "Celda 8"
-    min_cell_voltage:
-      name: "Celda Minima"
     max_cell_voltage:
       name: "Celda Maxima"
+    min_cell_voltage:
+      name: "Celda Minima"
     delta_cell_voltage:
       name: "Diferencia Celdas"
       
