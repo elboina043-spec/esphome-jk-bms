@@ -1,11 +1,26 @@
-esphome:
+substitutions:
   name: jk-bms
-  friendly_name: JK-BMS
+  device_description: "Monitor and control a JK-BMS via bluetooth"
+  external_components_source: github://syssi/esphome-jk-bms@main
+  mac_address: C8:47:80:07:56:4F
+  protocol_version: JK02_24S
+
+esphome:
+  name: ${name}
+  friendly_name: ${name}
+  comment: ${device_description}
+  project:
+    name: "syssi.esphome-jk-bms"
+    version: 2.3.0
 
 esp32:
   board: esp32dev
   framework:
     type: arduino
+
+external_components:
+  - source: ${external_components_source}
+    refresh: 0s
 
 wifi:
   ap:
@@ -13,34 +28,38 @@ wifi:
 
 captive_portal:
 
-web_server:
-  port: 80
+ota:
+  - platform: esphome
 
 logger:
   level: INFO
 
 api:
 
-ota:
-  - platform: esphome
-
-external_components:
-  - source: github://syssi/esphome-jk-bms@main
-    refresh: 0s
+web_server:
+  port: 80
 
 esp32_ble_tracker:
   scan_parameters:
     active: false
 
 ble_client:
-  - mac_address: C8:47:80:07:56:4F
+  - mac_address: ${mac_address}
     id: client0
 
 jk_bms_ble:
   - ble_client_id: client0
-    protocol_version: JK02_24S
+    protocol_version: ${protocol_version}
     throttle: 5s
     id: bms0
+
+button:
+  - platform: jk_bms_ble
+    jk_bms_ble_id: bms0
+    retrieve_settings:
+      name: "retrieve settings"
+    retrieve_device_info:
+      name: "retrieve device info"
 
 sensor:
   - platform: jk_bms_ble
