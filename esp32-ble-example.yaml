@@ -25,6 +25,11 @@ external_components:
 wifi:
   ssid: "WAVLINK-N_EXT_EXT2G_EXT"
   password: "Carlos1966"
+  manual_ip:
+    static_ip: 192.168.0.210
+    gateway: 192.168.0.1
+    subnet: 255.255.255.0
+    dns1: 192.168.0.1
   ap:
     ssid: "JK-BMS-Config"
 
@@ -89,8 +94,12 @@ sensor:
       name: "Capacidad Restante"
     total_battery_capacity_setting:
       name: "Capacidad Total"
+    total_charging_cycle_capacity:
+      name: "Capacidad Ciclo Total"
     charging_cycles:
       name: "Ciclos"
+    balancing_current:
+      name: "Corriente Balanceador"
     power_tube_temperature:
       name: "Temperatura CMOS"
     temperature_sensor_1:
@@ -105,6 +114,10 @@ sensor:
       name: "Celda Maxima"
     min_cell_voltage:
       name: "Celda Minima"
+    max_voltage_cell:
+      name: "Numero Celda Maxima"
+    min_voltage_cell:
+      name: "Numero Celda Minima"
     cell_voltage_1:
       name: "Celda 1"
     cell_voltage_2:
@@ -125,6 +138,8 @@ sensor:
 text_sensor:
   - platform: jk_bms_ble
     jk_bms_ble_id: bms0
+    errors:
+      name: "Alarmas BMS"
     software_version:
       name: "Version Software"
     hardware_version:
