@@ -3,7 +3,7 @@ substitutions:
   device_description: "Monitor and control a JK-BMS via bluetooth"
   external_components_source: github://syssi/esphome-jk-bms@main
   mac_address: C8:47:80:07:56:4F
-  protocol_version: JK02_24S
+  protocol_version: JK02_32S
 
 esphome:
   name: ${name}
@@ -23,6 +23,8 @@ external_components:
     refresh: 0s
 
 wifi:
+  ssid: "WAVLINK-N_EXT_EXT2G_EXT"
+  password: "Carlos1966"
   ap:
     ssid: "JK-BMS-Config"
 
@@ -33,8 +35,6 @@ ota:
 
 logger:
   level: INFO
-
-api:
 
 web_server:
   port: 80
@@ -61,6 +61,19 @@ button:
     retrieve_device_info:
       name: "retrieve device info"
 
+switch:
+  - platform: ble_client
+    ble_client_id: client0
+    name: "Conexion Bluetooth"
+  - platform: jk_bms_ble
+    jk_bms_ble_id: bms0
+    charging:
+      name: "Carga"
+    discharging:
+      name: "Descarga"
+    balancer:
+      name: "Balanceador"
+
 sensor:
   - platform: jk_bms_ble
     jk_bms_ble_id: bms0
@@ -72,10 +85,26 @@ sensor:
       name: "Potencia"
     state_of_charge:
       name: "Bateria Porcentaje"
+    capacity_remaining:
+      name: "Capacidad Restante"
+    total_battery_capacity_setting:
+      name: "Capacidad Total"
+    charging_cycles:
+      name: "Ciclos"
+    power_tube_temperature:
+      name: "Temperatura CMOS"
     temperature_sensor_1:
       name: "Temperatura 1"
     temperature_sensor_2:
       name: "Temperatura 2"
+    average_cell_voltage:
+      name: "Promedio Celda"
+    delta_cell_voltage:
+      name: "Diferencia Celdas"
+    max_cell_voltage:
+      name: "Celda Maxima"
+    min_cell_voltage:
+      name: "Celda Minima"
     cell_voltage_1:
       name: "Celda 1"
     cell_voltage_2:
@@ -92,10 +121,12 @@ sensor:
       name: "Celda 7"
     cell_voltage_8:
       name: "Celda 8"
-    max_cell_voltage:
-      name: "Celda Maxima"
-    min_cell_voltage:
-      name: "Celda Minima"
-    delta_cell_voltage:
-      name: "Diferencia Celdas"
+
+text_sensor:
+  - platform: jk_bms_ble
+    jk_bms_ble_id: bms0
+    software_version:
+      name: "Version Software"
+    hardware_version:
+      name: "Version Hardware"
       
